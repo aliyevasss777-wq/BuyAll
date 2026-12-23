@@ -9,13 +9,6 @@
 
 Демо: buyer / buyer123 (покупатель), seller / seller123 (продавец), admin / admin123 (администратор). Это локальные учебные аккаунты; не использовать как производственные пароли. Регистрация создаёт нового покупателя/продавца. Оплата только имитация.
 
-## Без Maven и Интернета
-В папке BuyAll выполнить:
-- macOS/Linux: `java -jar BuyAll.jar`
-- Windows: `java -jar BuyAll.jar`
-- Консоль: `java -jar BuyAll.jar --console`
-Понадобится JDK 17+. Не переносить jar отдельно от папки lib, т.к. библиотека H2 используется из lib.
-
 ## Сборка и проверки
 - Maven: `mvn clean package`. Зависимость H2 объявлена в pom.xml.
 - Локальная сборка с JDK: `sh build.sh` (Windows: `build.cmd`).
@@ -30,7 +23,7 @@
 - JDBC + H2, PreparedStatement, SQL, внешние ключи, индексы, транзакция.
 - Фоновый Thread/Runnable для запросов; изменения Swing только в EDT.
 
-## Чистая архитектура (по фото преподавателя)
+## Чистая архитектура
 ```
 src/main/java/com/example/app
 ├── application
@@ -54,10 +47,7 @@ src/main/java/com/example/app
 src/main/resources/db.properties, schema.sql
 ```
 MainFrame → MarketController → ClothingUseCase → ClothingService → ClothingRepository → ClothingRepositoryImpl → H2.
-Направление зависимостей: Presentation → Application → Domain; Infrastructure реализует интерфейсы Domain. Main связывает компоненты. Отдельного пакета strategy нет: Comparator расположен в ClothingService. В MainFrame вложенные компоненты Swing и консольный режим.
-
-## GitHub (обязательная сдача)
-Создайте репозиторий BuyAll на https://github.com/new, при необходимости пригласите участника или преподавателя. В IntelliJ IDEA выберите Git → GitHub → Share Project on GitHub, либо загрузите исходники src, pom.xml, README.md, docs и .gitignore через Add file → Upload files. Не загружайте data, target, реальные пароли или токены. Скопируйте URL репозитория в отчёт. Репозиторий не был создан автоматически: нужен ваш GitHub-аккаунт.
+Направление зависимостей: Presentation → Application → Domain; Infrastructure реализует интерфейсы Domain. Main связывает компоненты. 
 
 ## Материалы
 docs/REPORT.html — оформленный отчёт с иллюстрациями: открыть в браузере, печатать в PDF через Ctrl/Cmd+P (A4).
